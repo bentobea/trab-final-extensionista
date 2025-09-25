@@ -1,0 +1,177 @@
+/* Reset */
+* { box-sizing: border-box; margin:0; padding:0; }
+
+/* Fundo animado */
+body {
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  min-height:100vh;
+  padding:40px 10px;
+  color:#333;
+  background:linear-gradient(-45deg,#4e73df,#1cc88a,#9b59b6,#f6c23e);
+  background-size:400% 400%;
+  animation:gradientAnimation 15s ease infinite;
+}
+
+@keyframes gradientAnimation {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Container centralizado */
+.container {
+  max-width:900px;
+  margin:auto;
+  background:rgba(255,255,255,0.97);
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.25);
+  text-align:center;
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+.container:hover { transform:translateY(-5px); box-shadow:0 15px 50px rgba(0,0,0,0.35); }
+
+/* Cabeçalhos */
+h1 { font-size:36px; color:#4e73df; margin-bottom:20px; letter-spacing:1px; }
+h2,h3 { color:#1cc88a; margin-bottom:15px; }
+
+/* Seções */
+.form-section { margin:30px 0; padding:15px; background:#f8f9fc; border-radius:15px; box-shadow:inset 0 0 10px rgba(0,0,0,0.05); }
+
+/* Select */
+select {
+  width:80%; padding:12px 15px; margin:10px 0; border-radius:10px; border:1px solid #ddd; font-size:16px;
+  transition:border 0.3s, box-shadow 0.3s;
+}
+select:focus { border-color:#4e73df; box-shadow:0 0 8px rgba(78,115,223,0.5); outline:none; }
+
+/* Botões */
+button {
+  padding:12px 25px; margin:10px 5px; font-size:16px; font-weight:bold; border:none; border-radius:12px;
+  cursor:pointer; background:linear-gradient(45deg,#4e73df,#1cc88a); color:#fff; transition:0.3s;
+}
+button:hover { background:linear-gradient(45deg,#1cc88a,#4e73df); transform:scale(1.05); }
+
+/* Top Buttons */
+.top-buttons { text-align:center; margin-bottom:20px; }
+
+/* Fotos */
+.fotos-section {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin:20px 0;
+}
+.fotos-section img {
+  width:160px; height:110px; object-fit:cover; border-radius:12px; border:2px solid #ddd;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.fotos-section img:hover { transform:scale(1.05); box-shadow:0 5px 20px rgba(0,0,0,0.25); }
+
+/* Canvas do gráfico */
+canvas { margin-top:20px; border-radius:12px; background:#f8f9fc; padding:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+
+/* Ocultar elementos */
+.hidden { display:none; }
+
+/* Texto de acolhimento */
+#textoAcolhimento {
+  text-align:center; background-color:#f0f8ff; padding:15px 20px; margin:20px auto;
+  border-radius:10px; font-size:16px; color:#333; max-width:800px; line-height:1.6;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+/* Chat */
+#chatSection {
+  background: #e0f7fa;
+  padding: 15px;
+  border-radius: 15px;
+  margin-top: 25px;
+}
+
+#chatBox {
+  height: 200px;
+  overflow-y: auto;
+  border: 2px solid #4e73df;
+  border-radius: 12px;
+  padding: 10px;
+  background: #ffffff;
+  margin-bottom: 10px;
+}
+
+#chatBox .message {
+  padding: 8px 12px;
+  margin: 5px 0;
+  border-radius: 12px;
+  max-width: 80%;
+  word-wrap: break-word;
+}
+
+#chatBox .message.pai {
+  background: #4e73df;
+  color: white;
+  margin-left: auto;
+}
+
+#chatBox .message.professor {
+  background: #1cc88a;
+  color: white;
+  margin-right: auto;
+}
+
+#chatInput {
+  width: 75%;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+
+#sendChatBtn {
+  width: 20%;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg,#4e73df,#1cc88a);
+  color: white;
+}
+
+#sendChatBtn:hover { transform: scale(1.05); }
+
+/* Tabela de horários */
+#horariosSection table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+#horariosSection th, #horariosSection td {
+  border: 1px solid #4e73df;
+  padding: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+#horariosSection th {
+  background: #4e73df;
+  color: white;
+}
+
+#horariosSection td:nth-child(7) {
+  background: #f6c23e; /* intervalo destacado */
+  font-weight: bold;
+}
+#chatSection h2,
+#horariosSection h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 15px;
+}
+/* Chat e Horário das aulas centralizados e estilo igual ao container */
+#chatSection,
+#horariosSection {
+  max-width: 900px;        
+  margin: 20px auto;       
+  background: #f8f9fc;     /* exemplo: mesma cor das seções */
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}

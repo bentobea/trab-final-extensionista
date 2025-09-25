@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acompanhamento Escolar do Aluno</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Bibliotecas -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <!-- Botão Início -->
+  <div class="top-buttons">
+    <button onclick="voltarAoInicio()">Início</button>
+  </div>
+
+  <div class="container">
+    <h1>Acompanhamento Escolar do Aluno</h1>
+    <h4>EE Prof Marise da Costa Corrêa de Oliveira</h4>
+
+    <!-- Seletor de Aluno -->
+    <div class="form-section">
+      <h2>Veja o desenvolvimento do aluno</h2>
+      <select id="alunoSelect">
+        <option value="" disabled selected>Selecione um aluno</option>
+      </select>
+    </div>
+
+    <!-- Relatório do Aluno -->
+    <div id="relatorioSection" class="form-section hidden">
+      <h2>Relatório Detalhado</h2>
+      <p><b>Nome:</b> <span id="nomeAluno"></span></p>
+      <p><b>Série:</b> <span id="serieAluno"></span></p>
+      <p><b>Ensino:</b> <span id="ensinoAluno"></span></p>
+      <p><b>Comportamento em sala:</b> <span id="comportamentoAluno"></span></p>
+
+      <!-- Fotos de Atividades -->
+      <div id="fotosAtividades" class="fotos-section"></div>
+
+      <!-- Gráfico de Notas -->
+      <canvas id="chartNotas" width="400" height="250"></canvas>
+
+      <!-- Botão PDF -->
+      <div id="pdfButtonContainer" class="hidden">
+        <button id="btnPDF">Gerar PDF</button>
+      </div>
+    </div>
+
+    <!-- Texto de Acolhimento -->
+    <div class="form-section" id="textoAcolhimento">
+      <p>
+        Na <b>EE Prof Marise da Costa Corrêa de Oliveira</b>, cada aluno é único e especial.
+        Aqui, acreditamos que a parceria entre escola e família é essencial para o crescimento acadêmico e pessoal das crianças.
+        Navegue pelo portal e acompanhe de perto o desenvolvimento do seu filho: notas, comportamento, atividades e conquistas do dia a dia.
+        Cada clique aproxima você da jornada escolar, permitindo celebrar vitórias, entender desafios e participar ativamente da educação do seu filho.
+        Venha descobrir como a aprendizagem se transforma em experiências enriquecedoras e momentos inesquecíveis dentro da nossa escola!
+      </p>
+    </div>
+  </div>
+
+  <!-- Chat entre pais e professores -->
+<div id="chatSection" class="form-section">
+  <h2>Chat Escola-Pais</h2>
+  <div id="chatBox">
+    <!-- mensagens aparecerão aqui -->
+  </div>
+  <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+  <button id="sendChatBtn">Enviar</button>
+</div>
+
+<!-- Tabela de horários -->
+<div id="horariosSection" class="form-section">
+  <h2>Horário das Aulas</h2>
+  <table id="horariosTable">
+    <thead>
+      <tr>
+        <th>Dia</th>
+        <th>7:00-7:50</th>
+        <th>7:50-8:40</th>
+        <th>8:40-9:30</th>
+        <th>9:30-10:20</th>
+        <th>10:20-11:10</th>
+        <th>11:10-12:00</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Segunda</td>
+        <td>Matemática</td>
+        <td>Português</td>
+        <td>Ciências</td>
+        <td>Educação Física</td>
+        <td>História</td>
+        <td>Intervalo</td>
+      </tr>
+      <tr>
+        <td>Terça</td>
+        <td>Português</td>
+        <td>Matemática</td>
+        <td>Arte</td>
+        <td>Ciências</td>
+        <td>Geografia</td>
+        <td>Intervalo</td>
+      </tr>
+      <tr>
+        <td>Quarta</td>
+        <td>História</td>
+        <td>Português</td>
+        <td>Matemática</td>
+        <td>Educação Física</td>
+        <td>Filosofia</td>
+        <td>Intervalo</td>
+      </tr>
+      <tr>
+        <td>Quinta</td>
+        <td>Ciências</td>
+        <td>Arte</td>
+        <td>Matemática</td>
+        <td>Português</td>
+        <td>História</td>
+        <td>Intervalo</td>
+      </tr>
+      <tr>
+        <td>Sexta</td>
+        <td>Educação Física</td>
+        <td>Matemática</td>
+        <td>Português</td>
+        <td>Geografia</td>
+        <td>Arte</td>
+        <td>Intervalo</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
